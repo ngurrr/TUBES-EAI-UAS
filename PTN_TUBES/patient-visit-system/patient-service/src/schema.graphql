@@ -1,0 +1,22 @@
+type Patient {
+  id: ID!
+  name: String!
+  birth_date: String!
+  gender: String!
+  address: String!
+  created_at: String!
+}
+
+type Query {
+  patients: [Patient!]!
+  patient(id: ID!): Patient
+}
+
+type Mutation {
+  createPatient(
+    name: String!
+    birth_date: String!
+    gender: String!
+    address: String!
+  ): Patient!
+}

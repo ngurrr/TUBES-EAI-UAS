@@ -1,0 +1,20 @@
+type Visit {
+  id: ID!
+  patient_id: ID!
+  complaint: String!
+  diagnosis: String
+  visit_date: String!
+}
+
+type Query {
+  visits: [Visit!]!
+  visit(id: ID!): Visit
+}
+
+type Mutation {
+  createVisit(
+    patient_id: ID!
+    complaint: String!
+    diagnosis: String
+  ): Visit!
+}

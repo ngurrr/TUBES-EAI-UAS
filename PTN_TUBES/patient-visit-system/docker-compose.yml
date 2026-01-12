@@ -1,0 +1,56 @@
+services:
+  patient-service:
+    build: ./patient-service
+    ports:
+      - "4001:4001"
+    environment:
+      - DATABASE_URL=postgresql://user:password@postgres-patient:5432/patient_db
+    depends_on:
+      - postgres-patient
+    networks:
+      - app-network
+
+  postgres-patient:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=patient_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_patient_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+  visit-service:
+    build: ./visit-service
+    ports:
+      - "4002:4002"
+    environment:
+      - DATABASE_URL=postgresql://user:password@postgres-visit:5432/visit_db
+    depends_on:
+      - postgres-visit
+    networks:
+      - app-network
+
+  postgres-visit:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=visit_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_visit_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  postgres_patient_data:
+  postgres_visit_data:
